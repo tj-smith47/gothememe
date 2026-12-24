@@ -1,7 +1,7 @@
 # Binaries
 bin/
-themegen
-syntaxgen
+/themegen
+/syntaxgen
 *.exe
 *.exe~
 *.dll
