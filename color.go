@@ -261,6 +261,7 @@ func (c Color) StdColor() color.Color {
 // FromStdColor creates a Color from a standard library color.Color.
 func FromStdColor(c color.Color) Color {
 	r, g, b, a := c.RGBA()
-	// color.RGBA() returns 16-bit values, convert to 8-bit
-	return RGBA(uint8(r>>8), uint8(g>>8), uint8(b>>8), uint8(a>>8))
+	// color.RGBA() returns 16-bit channels in a uint32, so each fits in 8 bits
+	// once shifted.
+	return RGBA(uint8(r>>8), uint8(g>>8), uint8(b>>8), uint8(a>>8)) //nolint:gosec // G115: value is at most 0xff after the shift
 }

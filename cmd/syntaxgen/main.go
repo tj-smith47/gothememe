@@ -107,7 +107,8 @@ func main() {
 
 	// Write output
 	if *output != "" {
-		if err := os.WriteFile(*output, []byte(css), 0644); err != nil {
+		// The stylesheet is served to browsers, so it is world-readable on purpose.
+		if err := os.WriteFile(*output, []byte(css), 0o644); err != nil { //nolint:gosec // G306: public CSS output
 			fmt.Fprintf(os.Stderr, "Error writing file: %v\n", err)
 			os.Exit(1)
 		}

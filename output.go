@@ -89,12 +89,12 @@ func GenerateCSS(t Theme, opts CSSOptions) string {
 
 	// Add metadata comment
 	if opts.IncludeMetadata && !opts.Minify {
-		sb.WriteString(fmt.Sprintf("/* Theme: %s (%s) */\n", t.DisplayName(), t.ID()))
+		fmt.Fprintf(&sb, "/* Theme: %s (%s) */\n", t.DisplayName(), t.ID())
 		if t.Author() != "" {
-			sb.WriteString(fmt.Sprintf("/* Author: %s */\n", t.Author()))
+			fmt.Fprintf(&sb, "/* Author: %s */\n", t.Author())
 		}
 		if t.License() != "" {
-			sb.WriteString(fmt.Sprintf("/* License: %s */\n", t.License()))
+			fmt.Fprintf(&sb, "/* License: %s */\n", t.License())
 		}
 		sb.WriteString("\n")
 	}
@@ -121,9 +121,9 @@ func GenerateCSS(t Theme, opts CSSOptions) string {
 	vars := generateVariables(t, opts)
 	for _, v := range vars {
 		if opts.Minify {
-			sb.WriteString(fmt.Sprintf("--%s-%s:%s;", opts.Prefix, v.name, v.value))
+			fmt.Fprintf(&sb, "--%s-%s:%s;", opts.Prefix, v.name, v.value)
 		} else {
-			sb.WriteString(fmt.Sprintf("    --%s-%s: %s;\n", opts.Prefix, v.name, v.value))
+			fmt.Fprintf(&sb, "    --%s-%s: %s;\n", opts.Prefix, v.name, v.value)
 		}
 	}
 
@@ -231,8 +231,8 @@ func GenerateSyntaxCSS(t Theme, opts SyntaxOptions) string {
 		}
 
 		for _, rule := range rules {
-			sb.WriteString(fmt.Sprintf("%s {%s%scolor: %s;%s}%s",
-				rule.selector, nl, indent, getColor(rule.color, rule.varName), nl, nl))
+			fmt.Fprintf(&sb, "%s {%s%scolor: %s;%s}%s",
+				rule.selector, nl, indent, getColor(rule.color, rule.varName), nl, nl)
 		}
 
 	case SyntaxHighlightJS:
@@ -254,8 +254,8 @@ func GenerateSyntaxCSS(t Theme, opts SyntaxOptions) string {
 		}
 
 		for _, rule := range rules {
-			sb.WriteString(fmt.Sprintf("%s {%s%scolor: %s;%s}%s",
-				rule.selector, nl, indent, getColor(rule.color, rule.varName), nl, nl))
+			fmt.Fprintf(&sb, "%s {%s%scolor: %s;%s}%s",
+				rule.selector, nl, indent, getColor(rule.color, rule.varName), nl, nl)
 		}
 
 	case SyntaxChroma:
@@ -277,8 +277,8 @@ func GenerateSyntaxCSS(t Theme, opts SyntaxOptions) string {
 		}
 
 		for _, rule := range rules {
-			sb.WriteString(fmt.Sprintf("%s {%s%scolor: %s;%s}%s",
-				rule.selector, nl, indent, getColor(rule.color, rule.varName), nl, nl))
+			fmt.Fprintf(&sb, "%s {%s%scolor: %s;%s}%s",
+				rule.selector, nl, indent, getColor(rule.color, rule.varName), nl, nl)
 		}
 	}
 
@@ -393,9 +393,9 @@ func GenerateSCSS(t Theme, opts CSSOptions) string {
 
 	// Add metadata comment
 	if opts.IncludeMetadata && !opts.Minify {
-		sb.WriteString(fmt.Sprintf("// Theme: %s (%s)\n", t.DisplayName(), t.ID()))
+		fmt.Fprintf(&sb, "// Theme: %s (%s)\n", t.DisplayName(), t.ID())
 		if t.Author() != "" {
-			sb.WriteString(fmt.Sprintf("// Author: %s\n", t.Author()))
+			fmt.Fprintf(&sb, "// Author: %s\n", t.Author())
 		}
 		sb.WriteString("\n")
 	}
@@ -403,9 +403,9 @@ func GenerateSCSS(t Theme, opts CSSOptions) string {
 	vars := generateVariables(t, opts)
 	for _, v := range vars {
 		if opts.Minify {
-			sb.WriteString(fmt.Sprintf("$%s-%s:%s;", opts.Prefix, v.name, v.value))
+			fmt.Fprintf(&sb, "$%s-%s:%s;", opts.Prefix, v.name, v.value)
 		} else {
-			sb.WriteString(fmt.Sprintf("$%s-%s: %s;\n", opts.Prefix, v.name, v.value))
+			fmt.Fprintf(&sb, "$%s-%s: %s;\n", opts.Prefix, v.name, v.value)
 		}
 	}
 
@@ -431,7 +431,7 @@ func GenerateJSON(t Theme, opts CSSOptions) string {
 		if i == len(vars)-1 {
 			comma = ""
 		}
-		sb.WriteString(fmt.Sprintf("%s%q: %q%s%s", indent, v.name, v.value, comma, nl))
+		fmt.Fprintf(&sb, "%s%q: %q%s%s", indent, v.name, v.value, comma, nl)
 	}
 
 	sb.WriteString("}")

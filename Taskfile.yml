@@ -1,0 +1,102 @@
+version: "3"
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  all:
+    desc: Generate, lint, test and build
+    cmds:
+      - task: generate
+      - task: lint
+      - task: test
+      - task: build
+
+  generate:
+    desc: Regenerate the default themes and their docs
+    cmds:
+      - go generate ./...
+      - go run ./cmd/themegen
+      - gofmt -w defaultthemes/
+
+  fmt:
+    desc: Format all code
+    cmds:
+      - gofmt -w .
+      - goimports -w .
+
+  lint:
+    desc: Run golangci-lint
+    cmds:
+      - golangci-lint run ./...
+
+  test:
+    desc: Run all tests with the race detector and coverage
+    cmds:
+      - go test -v -race -coverprofile=coverage.out ./...
+
+  test:short:
+    desc: Run the short tests
+    cmds:
+      - go test -v -short ./...
+
+  bench:
+    desc: Run benchmarks
+    cmds:
+      - go test -bench=. -benchmem ./...
+
+  coverage:
+    desc: Write an HTML coverage report to coverage.html
+    cmds:
+      - go test -coverprofile=coverage.out ./...
+      - go tool cover -html=coverage.out -o coverage.html
+
+  build:
+    desc: Build the library and the generator binaries into bin/
+    cmds:
+      - go build -v ./...
+      - go build -v -o bin/themegen ./cmd/themegen
+      - go build -v -o bin/syntaxgen ./cmd/syntaxgen
+
+  examples:
+    desc: Check that the example modules compile
+    dir: examples/echo
+    cmds:
+      # vet, because `go build` here would overwrite the committed example binary.
+      - go vet ./...
+
+  prepare:
+    desc: Tidy and verify the module
+    cmds:
+      - go mod tidy
+      - go mod verify
+
+  tools:
+    desc: Install the linters and generators this repo uses
+    cmds:
+      - go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.7.1
+      - go install golang.org/x/tools/cmd/goimports@latest
+      - go install golang.org/x/tools/cmd/stringer@latest
+
+  clean:
+    desc: Remove build output and generated themes
+    cmds:
+      - rm -rf bin/ coverage.out
+      - rm -rf defaultthemes/*.go defaultthemes/*.svg
+      - rm -f default_registry.gen.go DEFAULT_THEMES.md
+
+  release:snapshot:
+    desc: Build a local snapshot release with goreleaser, publishing nothing
+    cmds:
+      - goreleaser release --snapshot --clean
+
+  commit:
+    desc: "Run lint, tests and the example check, then commit. Usage: task commit -- -m 'msg'"
+    cmds:
+      - task: lint
+      - task: test
+      - task: examples
+      - git commit {{.CLI_ARGS}}

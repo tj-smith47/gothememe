@@ -47,12 +47,12 @@ func (s *SVGPreview) Generate(t *WindowsTerminalTheme) string {
 	swatchHeight := s.Height
 
 	var sb strings.Builder
-	sb.WriteString(fmt.Sprintf(`<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">`,
-		s.Width, s.Height, s.Width, s.Height))
+	fmt.Fprintf(&sb, `<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">`,
+		s.Width, s.Height, s.Width, s.Height)
 	sb.WriteString("\n")
 
 	// Add title for accessibility
-	sb.WriteString(fmt.Sprintf("  <title>%s color theme preview</title>\n", escapeXML(t.Name)))
+	fmt.Fprintf(&sb, "  <title>%s color theme preview</title>\n", escapeXML(t.Name))
 
 	// Generate color swatches
 	for i, c := range colors {
@@ -63,21 +63,21 @@ func (s *SVGPreview) Generate(t *WindowsTerminalTheme) string {
 		}
 
 		// Swatch rectangle
-		sb.WriteString(fmt.Sprintf(`  <rect x="%d" y="0" width="%d" height="%d" fill=%q/>`,
-			x, swatchWidth, swatchHeight, escapeXML(color)))
+		fmt.Fprintf(&sb, `  <rect x="%d" y="0" width="%d" height="%d" fill=%q/>`,
+			x, swatchWidth, swatchHeight, escapeXML(color))
 		sb.WriteString("\n")
 
 		// Add subtle separator lines between swatches
 		if i > 0 {
-			sb.WriteString(fmt.Sprintf(`  <line x1="%d" y1="0" x2="%d" y2="%d" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>`,
-				x, x, swatchHeight))
+			fmt.Fprintf(&sb, `  <line x1="%d" y1="0" x2="%d" y2="%d" stroke="rgba(0,0,0,0.1)" stroke-width="1"/>`,
+				x, x, swatchHeight)
 			sb.WriteString("\n")
 		}
 	}
 
 	// Add border
-	sb.WriteString(fmt.Sprintf(`  <rect x="0" y="0" width="%d" height="%d" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>`,
-		s.Width, s.Height))
+	fmt.Fprintf(&sb, `  <rect x="0" y="0" width="%d" height="%d" fill="none" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>`,
+		s.Width, s.Height)
 	sb.WriteString("\n")
 
 	sb.WriteString("</svg>")

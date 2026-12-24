@@ -26,12 +26,12 @@ Thank you for your interest in contributing to GoThemeMe! This document provides
 
 4. Install development tools:
    ```bash
-   make tools
+   task tools
    ```
 
 5. Run tests to verify setup:
    ```bash
-   make test
+   task test
    ```
 
 ## Code Style
@@ -39,8 +39,8 @@ Thank you for your interest in contributing to GoThemeMe! This document provides
 GoThemeMe follows standard Go conventions enforced by golangci-lint. Before submitting a PR:
 
 ```bash
-make lint
-make fmt
+task lint
+task fmt
 ```
 
 ### Key Guidelines
@@ -92,7 +92,7 @@ make fmt
 
 5. Run tests and lint:
    ```bash
-   make test lint
+   task test lint
    ```
 
 ### Using Theme Generator
@@ -117,7 +117,7 @@ The generator fetches themes from iTerm2-Color-Schemes and other sources.
 
 ```bash
 # Run all tests
-make test
+task test
 
 # Run tests with coverage
 go test -coverprofile=coverage.out ./...
@@ -127,7 +127,7 @@ go tool cover -html=coverage.out
 go test -v ./pkg/contrast/...
 
 # Run benchmarks
-make bench
+task bench
 ```
 
 ### Test Guidelines
